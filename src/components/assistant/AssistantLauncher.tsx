@@ -91,10 +91,10 @@ export function AssistantLauncher({ aiEnabled }: { aiEnabled: boolean }) {
             key="fab"
             type="button"
             onClick={() => setOpen(true)}
-            initial={reduce ? false : { opacity: 0, scale: 0.6, y: 20 }}
+            initial={{ opacity: 0, scale: 0.6, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}
             className="group fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-white py-1.5 pr-5 pl-1.5 shadow-[0_18px_50px_-15px_rgb(11_45_107/0.55)] ring-1 ring-line transition hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
             aria-label={`${MASCOT_NAME} туслахыг нээх`}
           >
@@ -114,10 +114,10 @@ export function AssistantLauncher({ aiEnabled }: { aiEnabled: boolean }) {
             role="dialog"
             aria-modal="false"
             aria-label={`${MASCOT_NAME} — сайтын туслах`}
-            initial={reduce ? false : { opacity: 0, y: 30, scale: 0.97 }}
+            initial={{ opacity: 0, y: 30, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={reduce ? { duration: 0 } : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-x-2 bottom-2 z-50 flex max-h-[min(44rem,calc(100dvh-1rem))] flex-col overflow-hidden rounded-[1.75rem] bg-paper shadow-[0_40px_100px_-30px_rgb(7_29_71/0.6)] ring-1 ring-line sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[25rem]"
           >
             <header className="relative flex items-center gap-3 overflow-hidden bg-blue-deep px-5 py-4 text-white">
