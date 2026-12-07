@@ -5,6 +5,7 @@ export type NavItem = { module: Module; href: string; label: string; group: stri
 /** Council OS navigation. Visibility is filtered with canAccessModule; RLS remains the real gate. */
 export const ADMIN_NAV: NavItem[] = [
   { module: "dashboard", href: "/admin", label: "Хянах самбар", group: "Ерөнхий", keywords: "dashboard нүүр самбар" },
+  { module: "content", href: "/admin/content", label: "Сайтын агуулга", group: "Агуулга", keywords: "content агуулга бидний тухай нүүр текст лого" },
   { module: "news", href: "/admin/news", label: "Мэдээ", group: "Агуулга", keywords: "news мэдээ нийтлэл" },
   { module: "events", href: "/admin/events", label: "Арга хэмжээ", group: "Агуулга", keywords: "events арга хэмжээ" },
   { module: "projects", href: "/admin/projects", label: "Төслүүд", group: "Агуулга", keywords: "projects төсөл санаачилга" },

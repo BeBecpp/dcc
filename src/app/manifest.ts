@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
+import { contentValue } from "@/lib/content";
+import { getSettings } from "@/lib/data/public";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const settings = await getSettings().catch(() => ({}));
   return {
-    name: SITE.name,
+    name: contentValue(settings, "org.name"),
     short_name: SITE.shortName,
-    description: SITE.description,
+    description: contentValue(settings, "org.description"),
     lang: "mn",
     dir: "ltr",
     start_url: "/",

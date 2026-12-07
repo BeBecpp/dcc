@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Golos_Text, Unbounded } from "next/font/google";
 import { SITE } from "@/lib/site";
+import { contentValue } from "@/lib/content";
+import { getSettings } from "@/lib/data/public";
 import { SITE_URL } from "@/lib/supabase/public-env";
 import { NavProgress } from "@/components/layout/NavProgress";
 import { ServiceWorkerRegister } from "@/components/layout/ServiceWorker";
@@ -20,22 +22,23 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE.name} — ${SITE.slogan}`, template: `%s · ${SITE.shortName}` },
-  description: SITE.description,
-  applicationName: SITE.shortName,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "mn_MN",
-    siteName: SITE.name,
-    title: SITE.name,
-    description: SITE.description,
-  },
-  twitter: { card: "summary_large_image", title: SITE.name, description: SITE.description },
-  formatDetection: { telephone: false },
-};
+// Name, slogan and description are editable in Council OS → «Сайтын агуулга».
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings().catch(() => ({}));
+  const name = contentValue(settings, "org.name");
+  const slogan = contentValue(settings, "org.slogan");
+  const description = contentValue(settings, "org.description");
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: `${name} — ${slogan}`, template: `%s · ${SITE.shortName}` },
+    description,
+    applicationName: SITE.shortName,
+    alternates: { canonical: "/" },
+    openGraph: { type: "website", locale: "mn_MN", siteName: name, title: name, description },
+    twitter: { card: "summary_large_image", title: name, description },
+    formatDetection: { telephone: false },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [

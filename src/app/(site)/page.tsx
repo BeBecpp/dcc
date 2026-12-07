@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarHeart, HandHeart, MessageCircleHeart, Phone, ShieldCheck, Sparkles, UserPlus, Vote } from "lucide-react";
 import { getEvents, getNews, getOpportunities, getProjects, getSettings, getSoums, asStats } from "@/lib/data/public";
-import { SITE, EMERGENCY } from "@/lib/site";
+import { EMERGENCY } from "@/lib/site";
+import { contentValue } from "@/lib/content";
 import { PHOTOS, GALLERY } from "@/lib/photos";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading, EmptyState } from "@/components/ui/Section";
@@ -38,6 +39,7 @@ export default async function HomePage() {
   const [soums, settings, events, news, opportunities, projects] = await Promise.all([
     getSoums(), getSettings(), getEvents({ when: "upcoming", limit: 4 }), getNews({ limit: 5 }), getOpportunities({ limit: 3 }), getProjects({ limit: 3 }),
   ]);
+  const c = (key: string) => contentValue(settings, key);
   const aimag = asStats(settings["aimag.stats"]);
   const population = toNumber(aimag[0]?.value);
   const mapSoums: MapSoum[] = soums.map((s) => ({
@@ -47,28 +49,29 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <BrandArt name="grid-gradient-outline" priority className="absolute -top-24 -right-40 w-[70rem] max-w-none opacity-[0.22]" sizes="70rem" />
-        <div className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-transparent via-paper/40 to-paper" />
+      {/* HERO — brand blue, official slogan lockup as the headline */}
+      <section className="relative overflow-hidden bg-blue text-white">
+        <BrandArt name="grid-outline" priority className="absolute -top-32 -right-48 w-[72rem] max-w-none opacity-[0.12] invert" sizes="72rem" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60rem_40rem_at_15%_10%,rgb(45_147_209/0.35),transparent_60%),radial-gradient(50rem_30rem_at_90%_100%,rgb(7_29_71/0.55),transparent_60%)]" />
         <div className="container-x relative grid items-center gap-12 pt-10 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pt-16 lg:pb-24">
           <div className="animate-rise">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-ink-2 shadow-sm ring-1 ring-line">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-white ring-1 ring-white/20">
               <span className="relative flex size-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green opacity-60" /><span className="relative inline-flex size-2 rounded-full bg-green" /></span>
-              Дархан-Уул аймгийн Хүүхдийн Зөвлөл
+              {c("home.hero_badge")}
             </div>
-            <h1 className="mt-6 text-[2.6rem] leading-[1.02] font-bold tracking-tight text-ink sm:text-6xl xl:text-7xl">
-              Чиний <span className="relative whitespace-nowrap text-blue">дуу хоолой<svg aria-hidden viewBox="0 0 300 20" className="absolute -bottom-2 left-0 w-full" preserveAspectRatio="none"><path d="M4 14 C 80 4, 200 4, 296 12" stroke="#f5841c" strokeWidth="7" fill="none" strokeLinecap="round" /></svg></span>.
-              <br />Бидний ирээдүй.
+            <h1 className="mt-8">
+              <Image src="/brand/slogan-light.webp" alt={c("org.slogan")} width={1892} height={376} priority sizes="(min-width:1024px) 40rem, 92vw" className="h-auto w-full max-w-[40rem] drop-shadow-[0_10px_30px_rgb(7_29_71/0.35)]" />
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-2 sm:text-xl">{SITE.description}</p>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{c("org.description")}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/join" variant="accent" size="lg">Гишүүн болох <ArrowRight className="size-5" aria-hidden /></ButtonLink>
-              <ButtonLink href="/councils" variant="secondary" size="lg">Сумын зөвлөлүүд</ButtonLink>
+              <ButtonLink href="/join" variant="accent" size="lg">{c("home.hero_cta_primary")} <ArrowRight className="size-5" aria-hidden /></ButtonLink>
+              <ButtonLink href="/councils" variant="light" size="lg">{c("home.hero_cta_secondary")}</ButtonLink>
             </div>
-            <Image src="/brand/slogan.png" alt={SITE.slogan} width={1400} height={268} className="mt-10 h-auto w-64 sm:w-72" />
           </div>
           <HeroArt />
+        </div>
+        <div aria-hidden className="absolute right-0 bottom-0 left-0 flex h-1.5">
+          <span className="flex-1 bg-green" /><span className="flex-1 bg-orange" /><span className="flex-1 bg-sky" /><span className="flex-1 bg-purple" /><span className="flex-1 bg-red" /><span className="flex-1 bg-white/60" />
         </div>
       </section>
 
@@ -76,7 +79,7 @@ export default async function HomePage() {
 
       {/* ACTIONS */}
       <section className="container-x py-20 lg:py-28">
-        <SectionHeading eyebrow="Оролцох" title={<>Чи юу хийж <span className="text-orange-ink">чадах вэ?</span></>} intro="Хүүхэд бүр өөрт хамаатай асуудлаар үзэл бодлоо илэрхийлэх эрхтэй. Эндээс эхлээрэй." />
+        <SectionHeading eyebrow="Оролцох" title={c("home.actions_title")} intro={c("home.actions_intro")} />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {ACTIONS.map((a, i) => (
             <Reveal key={a.href} delay={i * 0.06}>
@@ -100,8 +103,8 @@ export default async function HomePage() {
           <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
             <div>
               <div className="mb-4 flex items-center gap-3"><BrandRule className="w-10" /><p className="eyebrow text-white/70">Дархан-Уул аймаг</p></div>
-              <h2 className="text-3xl leading-[1.1] font-semibold sm:text-4xl lg:text-5xl">Дөрвөн сум. Нэг зөвлөл.</h2>
-              <p className="mt-4 max-w-lg text-lg text-white/75">Сум бүрт Хүүхдийн зөвлөл ажиллаж, аймгийн зөвлөлтэй хамтран хүүхдийн дуу хоолойг шийдвэр гаргагчдад хүргэдэг.</p>
+              <h2 className="text-3xl leading-[1.1] font-semibold sm:text-4xl lg:text-5xl">{c("home.stats_title")}</h2>
+              <p className="mt-4 max-w-lg text-lg text-white/75">{c("home.stats_intro")}</p>
             </div>
             <dl className="grid grid-cols-3 gap-3">
               {aimag.map((s) => {
@@ -152,7 +155,7 @@ export default async function HomePage() {
       {/* PHOTO WALL */}
       <section className="overflow-hidden pb-20 lg:pb-28">
         <div className="container-x">
-          <SectionHeading eyebrow="Мөчүүд" title={<>Бид <span className="text-green-ink">хамтдаа</span> хийдэг</>} intro="Зөвлөлийн гишүүдийн оролцсон арга хэмжээ, хурал, цуглаанаас." />
+          <SectionHeading eyebrow="Мөчүүд" title={<>Бид <span className="text-green-ink">хамтдаа</span> хийдэг</>} intro={c("home.photos_intro")} />
         </div>
         <div className="mt-12 flex gap-4 overflow-x-auto px-[max(1.25rem,calc((100vw-90rem)/2+3rem))] pb-4 [scrollbar-width:thin] snap-x snap-mandatory">
           {GALLERY.map((p, i) => (
@@ -189,7 +192,7 @@ export default async function HomePage() {
             </div>
           </Reveal>
           <div>
-            <SectionHeading eyebrow="Гишүүнчлэл" title="Гурван алхмаар нэгдээрэй" />
+            <SectionHeading eyebrow="Гишүүнчлэл" title={c("home.join_title")} />
             <ol className="mt-10 space-y-4">
               {STEPS.map((s, i) => (
                 <Reveal key={s.n} delay={i * 0.08}>
@@ -223,9 +226,9 @@ export default async function HomePage() {
           <Vote className="size-16 text-ink" aria-hidden />
           <blockquote>
             <p className="max-w-4xl font-display text-2xl leading-snug font-semibold text-ink sm:text-3xl lg:text-4xl">
-              “Хүүхэд өөрт нь хамаатай бүх асуудлаар үзэл бодлоо чөлөөтэй илэрхийлэх эрхтэй бөгөөд түүний үзэл бодлыг анхааралтай авч үзнэ.”
+              {c("home.quote")}
             </p>
-            <footer className="mt-5 font-semibold text-ink/80">НҮБ-ын Хүүхдийн эрхийн тухай конвенц, 12 дугаар зүйлийн агуулгаас</footer>
+            <footer className="mt-5 font-semibold text-ink/80">{c("home.quote_source")}</footer>
           </blockquote>
         </div>
       </section>
@@ -236,7 +239,7 @@ export default async function HomePage() {
           <div className="relative overflow-hidden rounded-[2rem] bg-blue-deep p-8 text-white sm:p-10">
             <ShieldCheck className="size-10 text-green" aria-hidden />
             <h2 className="mt-5 text-3xl font-semibold">Тусламж хэрэгтэй юу?</h2>
-            <p className="mt-3 max-w-lg text-white/80">Хэрэв чи эсвэл өөр хүүхэд аюулд орсон бол шууд залгаарай. Энэ вэбсайт яаралтай тусламжийн үйлчилгээ биш.</p>
+            <p className="mt-3 max-w-lg text-white/80">{c("home.help_text")}</p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {[EMERGENCY.child, EMERGENCY.police].map((e) => (
                 <a key={e.number} href={`tel:${e.number}`} className="group flex items-center gap-4 rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 transition hover:bg-white/15">

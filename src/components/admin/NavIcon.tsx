@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Newspaper, CalendarDays, FolderKanban, Sparkles, FileText, Megaphone, Handshake, MapPinned,
-  Image as ImageIcon, ShieldCheck, ClipboardList, Users, Ticket, MessageSquareText, Bot, LifeBuoy, UserCog, Settings, ScrollText, Activity,
+  Image as ImageIcon, ShieldCheck, ClipboardList, Users, Ticket, MessageSquareText, Bot, LifeBuoy, UserCog, Settings, ScrollText, Activity, PenLine,
   type LucideIcon,
 } from "lucide-react";
 import type { Module } from "@/lib/auth/roles";
@@ -27,6 +27,7 @@ export const MODULE_ICONS: Record<Module, LucideIcon> = {
   settings: Settings,
   audit: ScrollText,
   health: Activity,
+  content: PenLine,
 };
 
 export function NavIcon({ module, className }: { module: Module; className?: string }) {

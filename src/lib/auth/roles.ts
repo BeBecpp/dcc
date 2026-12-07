@@ -34,11 +34,12 @@ export const ROLE_DESCRIPTIONS: Record<AppRole, string> = {
 export type Module =
   | "dashboard" | "news" | "media" | "events" | "registrations" | "applications" | "members"
   | "projects" | "opportunities" | "councils" | "feedback" | "safeguarding" | "knowledge"
-  | "announcements" | "resources" | "partners" | "settings" | "users" | "audit" | "health" | "consents";
+  | "announcements" | "resources" | "partners" | "settings" | "users" | "audit" | "health" | "consents" | "content";
 
 /** UI-level module visibility. Security is enforced by RLS + server checks, not this map. */
 export const MODULE_ACCESS: Record<Module, readonly AppRole[]> = {
   dashboard: STAFF_ROLES,
+  content: ["super_admin", "council_admin"],
   news: ["super_admin", "council_admin", "soum_admin", "editor"],
   media: ["super_admin", "council_admin", "soum_admin", "editor"],
   events: ["super_admin", "council_admin", "soum_admin", "editor"],

@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Ear, HandHeart, Lightbulb, Megaphone, MessageCircleHeart, Scale, ShieldCheck, Sprout, Sparkles, UserPlus, CalendarHeart, Users, Info } from "lucide-react";
 import { asStats, getSettings, getSoums } from "@/lib/data/public";
-import { SITE } from "@/lib/site";
+import { contentValue } from "@/lib/content";
+import { RichText } from "@/components/public/RichText";
 import { PHOTOS, GALLERY } from "@/lib/photos";
 import { SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
@@ -43,6 +44,8 @@ const INVOLVE = [
 export default async function AboutPage() {
   const [soums, settings] = await Promise.all([getSoums(), getSettings()]);
   const aimag = asStats(settings["aimag.stats"]);
+  const c = (key: string) => contentValue(settings, key);
+  const mission = c("about.mission");
 
   return (
     <>
@@ -52,11 +55,8 @@ export default async function AboutPage() {
         <div className="container-x relative grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.05fr] lg:py-24">
           <div className="animate-rise">
             <div className="mb-5 flex items-center gap-3"><BrandRule className="w-10" /><p className="eyebrow">Бидний тухай</p></div>
-            <h1 className="text-4xl leading-[1.04] font-bold sm:text-6xl">
-              Хүүхэд бүрийн <span className="text-blue">дуу хоолой</span> чухал.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2 sm:text-xl">{SITE.name} нь хүүхдүүд өөрт хамаатай асуудлаар мэдээлэл авч, санал бодлоо илэрхийлж, шийдвэр гаргах үйл явцад оролцох орон зай юм.</p>
-            <Image src="/brand/slogan.png" alt={SITE.slogan} width={1400} height={268} className="mt-9 h-auto w-64 sm:w-80" />
+            <h1 className="text-4xl leading-[1.04] font-bold sm:text-6xl">{c("about.hero_title")}</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2 sm:text-xl">{c("about.hero_intro")}</p>
           </div>
           <div className="relative grid grid-cols-6 grid-rows-6 gap-3 sm:gap-4">
             <div className="col-span-4 row-span-4 overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-40px_rgb(11_45_107/0.55)]">
@@ -82,24 +82,27 @@ export default async function AboutPage() {
       <section className="container-x py-20 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
           <div>
-            <SectionHeading eyebrow="Үндсэн ойлголт" title={<>Хүүхдийн зөвлөл <span className="text-orange-ink">гэж юу вэ?</span></>} />
-            <div className="prose-council mt-6 max-w-none text-lg">
-              <p>Хүүхдийн зөвлөл бол хүүхдүүд сайн дурын үндсэн дээр нэгдэж, өөрсдөд нь хамаатай асуудлыг хэлэлцэж, санал бодлоо шийдвэр гаргагчдад хүргэдэг хүүхдийн оролцооны байгууллага юм.</p>
-              <p>Энд хүүхдүүд хоорондоо суралцаж, манлайлах ур чадвар эзэмшиж, сургууль, сум, аймагтаа эерэг өөрчлөлт хийх санаачилга гаргадаг.</p>
-            </div>
+            <SectionHeading eyebrow="Үндсэн ойлголт" title={c("about.what_title")} />
+            <RichText html={c("about.what_body")} className="mt-6 max-w-none text-lg" />
+            {mission && (
+              <div className="mt-10 rounded-[var(--radius-card)] bg-white p-7 ring-1 ring-line">
+                <p className="eyebrow">Бидний зорилго</p>
+                <RichText html={mission} className="mt-3 max-w-none" />
+              </div>
+            )}
           </div>
           <Reveal>
             <figure className="relative overflow-hidden rounded-[2rem] bg-blue-deep p-8 text-white sm:p-10">
               <BrandArt name="block-gradient-outline" className="absolute -right-16 -bottom-10 w-[30rem] max-w-none opacity-25" sizes="30rem" />
               <p className="relative eyebrow text-white/60">Хуулинд</p>
               <blockquote className="relative mt-4 font-display text-xl leading-snug font-semibold sm:text-2xl">
-                “…хүүхэд өөрт хамаарах асуудлаар шийдвэр гаргах, үнэлэлт, дүгнэлт өгөхөд оролцох, үзэл бодол, саналаа илэрхийлэх…”
+                {c("about.law_quote")}
               </blockquote>
-              <figcaption className="relative mt-5 text-sm text-white/70">Хүүхдийн эрхийн тухай хууль (2016), 8 дугаар зүйлийн 8.1.2</figcaption>
+              <figcaption className="relative mt-5 text-sm text-white/70">{c("about.law_source")}</figcaption>
             </figure>
             <div className="mt-4 flex gap-4 rounded-[var(--radius-card)] bg-white p-6 ring-1 ring-line">
               <Info className="size-6 shrink-0 text-blue" aria-hidden />
-              <p className="text-ink-2"><strong className="text-ink">Андуурч болохгүй:</strong> «Хүүхдийн зөвлөл» бол хүүхдүүдийн өөрсдийн нэгдэл. Харин «Хүүхдийн төлөө зөвлөл» нь Ерөнхий сайд, Засаг дарга нараар ахлуулдаг насанд хүрэгчдийн зөвлөл юм.</p>
+              <p className="text-ink-2"><strong className="text-ink">Андуурч болохгүй:</strong> {c("about.note")}</p>
             </div>
           </Reveal>
         </div>
@@ -150,23 +153,25 @@ export default async function AboutPage() {
       </section>
 
       {/* SLOGAN */}
-      <section className="relative overflow-hidden bg-orange py-20 lg:py-24">
-        <BrandArt name="grid-outline" className="absolute -top-20 -right-20 w-[50rem] max-w-none opacity-25" sizes="50rem" />
+      <section className="relative overflow-hidden bg-blue py-20 text-white lg:py-24">
+        <BrandArt name="grid-outline" className="absolute -top-20 -right-20 w-[50rem] max-w-none opacity-[0.12] invert" sizes="50rem" />
         <div className="container-x relative text-center">
-          <p className="eyebrow text-ink/70">Бидний уриа</p>
-          <p className="mx-auto mt-5 max-w-4xl font-display text-4xl leading-tight font-bold text-ink sm:text-6xl">{SITE.slogan}</p>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-ink/80">Хүүхэд бүр — хаана амьдардаг, хэн байхаас үл хамааран — оролцох ижил боломжтой байх ёстой. Тэгш оролцоо хүүхэд бүрт хязгааргүй боломжийг нээнэ.</p>
+          <p className="eyebrow text-white/80">Бидний уриа</p>
+          <h2 className="mt-6">
+            <Image src="/brand/slogan-light.webp" alt={c("org.slogan")} width={1892} height={376} sizes="(min-width:1024px) 48rem, 92vw" className="mx-auto h-auto w-full max-w-3xl" />
+          </h2>
+          <p className="mx-auto mt-8 max-w-2xl text-lg text-white/85">{c("about.slogan_body")}</p>
         </div>
       </section>
 
       {/* STRUCTURE */}
       <section className="container-x py-20 lg:py-28">
-        <SectionHeading eyebrow="Бүтэц" title="Аймгаас сум хүртэл" intro="Аймгийн Хүүхдийн Зөвлөл болон дөрвөн сумын зөвлөл хамтран ажиллана." action={<ButtonLink href="/councils" variant="secondary" size="sm">Газрын зураг харах</ButtonLink>} />
+        <SectionHeading eyebrow="Бүтэц" title="Аймгаас сум хүртэл" intro={c("about.structure_intro")} action={<ButtonLink href="/councils" variant="secondary" size="sm">Газрын зураг харах</ButtonLink>} />
         <div className="mt-12 grid gap-5 lg:grid-cols-[1fr_1.4fr]">
           <div className="relative overflow-hidden rounded-[2rem] bg-blue-night p-8 text-white">
             <BrandArt name="grid-outline" className="absolute -right-24 -bottom-24 w-[36rem] max-w-none opacity-[0.1] invert" sizes="36rem" />
             <p className="relative eyebrow text-white/60">Аймгийн түвшин</p>
-            <h3 className="relative mt-3 text-2xl font-semibold">{SITE.name}</h3>
+            <h3 className="relative mt-3 text-2xl font-semibold">{c("org.name")}</h3>
             {aimag.length > 0 && (
               <dl className="relative mt-8 grid grid-cols-3 gap-3">
                 {aimag.map((s) => {

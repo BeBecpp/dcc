@@ -3,6 +3,7 @@ import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { publicStorageUrl } from "@/lib/supabase/public-env";
 import type { Tables } from "@/types/database";
+import { contentValue } from "@/lib/content";
 
 export type Soum = Tables<"soums">;
 export type StatItem = { label: string; value: string; source?: string };
@@ -152,6 +153,12 @@ export const getSettings = cache(async (): Promise<Record<string, unknown>> => {
   const { data } = await supabase.from("site_settings").select("key, value");
   return Object.fromEntries((data ?? []).map((s) => [s.key, s.value]));
 });
+
+/** Editable site copy: returns a reader that falls back to the registry default. */
+export async function getContent() {
+  const settings = await getSettings();
+  return (key: string) => contentValue(settings, key);
+}
 
 export function asStats(value: unknown): StatItem[] {
   return Array.isArray(value) ? (value as StatItem[]).filter((s) => s && typeof s.label === "string" && typeof s.value === "string") : [];
