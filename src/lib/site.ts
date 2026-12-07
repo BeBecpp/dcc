@@ -5,7 +5,7 @@ export const SITE = {
   headline: "Чиний дуу хоолой. Бидний ирээдүй.",
   description:
     "Дархан-Уул аймгийн хүүхдүүд мэдээлэл авах, үзэл бодлоо илэрхийлэх, шийдвэр гаргах үйл явцад оролцох нэгдсэн цахим орон зай.",
-  domain: "darkhanchildrenscouncil.site",
+  domain: "darkhanchildrencouncil.site",
 } as const;
 
 /** Verified emergency numbers (see docs/research.md). Rendered without AI. */

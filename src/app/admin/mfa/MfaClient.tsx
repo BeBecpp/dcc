@@ -51,7 +51,7 @@ export function MfaClient({ next }: { next: string }) {
     const { data, error: e } = await supabase.auth.mfa.enroll({
       factorType: "totp",
       friendlyName: `Council OS ${new Date().toISOString().slice(0, 16)}`,
-      issuer: "darkhanchildrenscouncil.site",
+      issuer: "darkhanchildrencouncil.site",
     });
     setBusy(false);
     if (e || !data) {
@@ -136,7 +136,7 @@ export function MfaClient({ next }: { next: string }) {
       ) : (
         <>
           <h2 className="text-2xl font-semibold">Кодоо оруулна уу</h2>
-          <p className="text-ink-2">Баталгаажуулах апп дээрх «Council OS» эсвэл «darkhanchildrenscouncil.site» бичлэгийн 6 оронтой кодыг оруулна.</p>
+          <p className="text-ink-2">Баталгаажуулах апп дээрх «Council OS» эсвэл «darkhanchildrencouncil.site» бичлэгийн 6 оронтой кодыг оруулна.</p>
         </>
       )}
       {error && <FormMessage>{error}</FormMessage>}

@@ -3,6 +3,8 @@
  * auth e-mail. Members imported by the council sign in with their phone
  * number; the e-mail address behind it is synthetic and never contacted.
  */
+// Internal sign-in identifiers only (never shown or emailed). Kept on the original
+// domain spelling: existing accounts are keyed to these addresses.
 export const MEMBER_EMAIL_DOMAIN = "members.darkhanchildrenscouncil.site";
 export const BOOTSTRAP_ADMIN_EMAIL = "superadmin@darkhanchildrenscouncil.site";
 
