@@ -95,11 +95,11 @@ export function AssistantLauncher({ aiEnabled }: { aiEnabled: boolean }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.6 }}
             transition={reduce ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}
-            className="group fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-white py-1.5 pr-5 pl-1.5 shadow-[0_18px_50px_-15px_rgb(11_45_107/0.55)] ring-1 ring-line transition hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
+            className="group fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-white p-1.5 sm:pr-5 shadow-[0_18px_50px_-15px_rgb(11_45_107/0.55)] ring-1 ring-line transition hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
             aria-label={`${MASCOT_NAME} туслахыг нээх`}
           >
             <DazukhanAvatar size={48} />
-            <span className="text-left leading-tight">
+            <span className="hidden text-left leading-tight sm:block">
               <span className="block text-sm font-bold text-ink">{MASCOT_NAME}</span>
               <span className="block text-xs text-ink-3">Асуух зүйл байна уу?</span>
             </span>
