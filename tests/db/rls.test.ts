@@ -15,7 +15,7 @@ const run = process.env.RUN_DB_TESTS === "1" && URL && KEY && SECRET;
 const fresh = () => createClient(URL, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
 describe.skipIf(!run)("row-level security", () => {
-  const anon = fresh();
+  const anon = run ? fresh() : (null as unknown as SupabaseClient);
   let member: SupabaseClient;
   let other: SupabaseClient;
   let memberId = "";

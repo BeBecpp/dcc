@@ -1,5 +1,5 @@
 import { cn } from "@/lib/cn";
-import { BrandRule } from "@/components/brand/Pattern";
+import { BrandFlow, BrandRule } from "@/components/brand/Pattern";
 import type { ReactNode } from "react";
 
 export function SectionHeading({ eyebrow, title, intro, action, className, id }: { eyebrow?: string; title: ReactNode; intro?: ReactNode; action?: ReactNode; className?: string; id?: string }) {
@@ -24,6 +24,7 @@ export function PageHero({ eyebrow, title, intro, children, tone = "paper" }: { 
   const dark = tone === "blue";
   return (
     <section className={cn("relative overflow-hidden", dark ? "bg-blue-deep text-white" : "bg-paper-2")}>
+      {dark && <BrandFlow />}
       <div className="container-x relative py-16 sm:py-20 lg:py-24">
         {eyebrow && (
           <div className="mb-5 flex items-center gap-3">

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone } from "lucide-react";
 import { FOOTER_NAV, EMERGENCY } from "@/lib/site";
-import { BrandShapes } from "@/components/brand/BrandShapes";
+import { BrandFlow } from "@/components/brand/Pattern";
 import { Logo } from "@/components/brand/Logo";
 import { contentValue } from "@/lib/content";
 import { getSettings } from "@/lib/data/public";
@@ -16,7 +16,7 @@ export async function SiteFooter() {
   const tagline = contentValue(settings, "footer.tagline");
   return (
     <footer data-site-footer className="relative mt-24 overflow-hidden bg-blue text-white">
-      <BrandShapes count={26} seed={3} intensity={0.45} />
+      <BrandFlow />
       <div className="container-x relative grid gap-12 py-16 lg:grid-cols-[1.4fr_2fr] lg:py-20">
         <div>
           {/* Full-colour lockup on white: the mark's blue strokes would vanish on the brand-blue footer. */}

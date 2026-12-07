@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { BrandArt } from "@/components/brand/Pattern";
+import { BrandArt, BrandFlow } from "@/components/brand/Pattern";
 import { Dazukhan } from "@/components/mascot/Dazukhan";
 import { PHOTOS } from "@/lib/photos";
 
@@ -20,11 +20,11 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
       <aside aria-hidden className="relative hidden overflow-hidden bg-blue-night lg:block">
         <Image src={PHOTOS.team.src} alt="" fill priority sizes="50vw" className="object-cover opacity-55" />
         <div className="absolute inset-0 bg-gradient-to-t from-blue-night via-blue-night/50 to-blue-night/10" />
+        <BrandFlow opacity={0.12} />
         <BrandArt name="long-gradient" className="absolute top-10 left-10 h-10 w-auto opacity-90" sizes="600px" />
         <div className="absolute inset-x-12 bottom-12 flex items-end justify-between gap-6 text-white">
           <div className="max-w-sm">
-            <p className="font-display text-4xl leading-tight font-bold">Чиний дуу хоолой чухал.</p>
-            <p className="mt-3 text-white/75">Тэгш оролцоо — Хязгааргүй боломж</p>
+            <Image src="/brand/slogan-light.webp" alt="" width={1892} height={376} sizes="24rem" className="h-auto w-full max-w-sm" />
           </div>
           <Dazukhan state="greeting" size={220} />
         </div>

@@ -10,7 +10,7 @@ import { AGE_BAND_LABELS, APPLICATION_STATUS_LABELS, REGISTRATION_STATUS_LABELS,
 import { Badge, EmptyState } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 import { Dazukhan } from "@/components/mascot/Dazukhan";
-import { BrandArt } from "@/components/brand/Pattern";
+import { BrandArt, BrandFlow } from "@/components/brand/Pattern";
 import { ProfileForm } from "@/components/member/ProfileForm";
 import { InfoRequestForm } from "@/components/member/InfoRequestForm";
 import { signOut } from "@/app/(auth)/actions";
@@ -43,7 +43,7 @@ export default async function AccountPage(props: PageProps<"/account">) {
   return (
     <div className="bg-paper-2/60">
       <section className="relative overflow-hidden bg-blue-night text-white">
-        <BrandArt name="grid-outline" className="absolute -top-20 -right-32 w-[54rem] max-w-none opacity-[0.07] invert" sizes="54rem" />
+        <BrandFlow />
         <div className="container-x relative grid items-end gap-10 py-12 lg:grid-cols-[1fr_auto] lg:py-16">
           <div>
             {sp.welcome && <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-green px-3 py-1 text-sm font-semibold"><Sparkles className="size-4" aria-hidden />Бүртгэл амжилттай үүслээ!</p>}

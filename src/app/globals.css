@@ -131,15 +131,7 @@
 .marquee { animation: marquee 40s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
 
-/* Drifting brand shapes (BrandShapes) */
-@keyframes brand-drift {
-  from { transform: translate3d(0, 0, 0) rotate(var(--r0)); }
-  to { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--r1)); }
-}
-.brand-shape {
-  position: absolute;
-  transform: rotate(var(--r0));
-  animation: brand-drift var(--dur) ease-in-out var(--delay) infinite alternate;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) { .brand-shape { animation: none !important; } }
+/* Flowing brand pattern (BrandFlow): one tile per cycle, seamless loop */
+@keyframes brand-flow { to { transform: translate3d(var(--flow-x), var(--flow-y), 0); } }
+.brand-flow { animation: brand-flow var(--flow-dur, 60s) linear infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .brand-flow { animation: none !important; } }

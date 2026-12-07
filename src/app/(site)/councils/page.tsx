@@ -4,7 +4,7 @@ import { ArrowUpRight, Building2, Maximize2, MessagesSquare, Users } from "lucid
 import { asStats, getSoums } from "@/lib/data/public";
 import { PageHero, SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
-import { BrandArt } from "@/components/brand/Pattern";
+import { BrandArt, BrandFlow } from "@/components/brand/Pattern";
 import { Reveal } from "@/components/home/Reveal";
 import { DarkhanMap } from "@/components/map/DarkhanMap";
 import { AREA_SOURCE, nf, statNumber, toMapSoum, toneFor } from "@/components/public/soum";
@@ -73,7 +73,7 @@ export default async function CouncilsPage() {
       </section>
 
       <section className="relative overflow-hidden bg-blue-night py-16 text-white lg:py-24">
-        <BrandArt name="grid-outline" className="absolute -top-40 -right-40 w-[56rem] max-w-none opacity-[0.08] invert" sizes="56rem" />
+        <BrandFlow />
         <div className="container-x relative grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
           <div>
             <p className="eyebrow text-white/70">Бүтэц</p>

@@ -7,8 +7,7 @@ import { contentValue } from "@/lib/content";
 import { PHOTOS, GALLERY } from "@/lib/photos";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading, EmptyState } from "@/components/ui/Section";
-import { BrandShapes } from "@/components/brand/BrandShapes";
-import { BrandArt, BrandRule } from "@/components/brand/Pattern";
+import { BrandArt, BrandFlow, BrandRule } from "@/components/brand/Pattern";
 import { HeroArt } from "@/components/home/HeroArt";
 import { Reveal } from "@/components/home/Reveal";
 import { CountUp } from "@/components/home/CountUp";
@@ -53,7 +52,7 @@ export default async function HomePage() {
       {/* HERO — brand blue, official slogan lockup as the headline */}
       <section className="relative overflow-hidden bg-blue text-white">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60rem_40rem_at_15%_10%,rgb(45_147_209/0.35),transparent_60%),radial-gradient(50rem_30rem_at_90%_100%,rgb(7_29_71/0.55),transparent_60%)]" />
-        <BrandShapes count={34} seed={11} intensity={0.6} />
+        <BrandFlow />
         <div className="container-x relative grid items-center gap-12 pt-10 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pt-16 lg:pb-24">
           <div className="animate-rise">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-white ring-1 ring-white/20">
@@ -99,7 +98,7 @@ export default async function HomePage() {
 
       {/* STATS + MAP */}
       <section className="relative overflow-hidden bg-blue-night py-20 text-white lg:py-28">
-        <BrandShapes count={24} seed={23} intensity={0.4} />
+        <BrandFlow />
         <div className="container-x relative">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
             <div>

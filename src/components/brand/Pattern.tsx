@@ -43,6 +43,35 @@ export function BrandPattern({ className, tone = "light" }: { className?: string
   );
 }
 
+/**
+ * The outline brand pattern tiled across a surface and flowing slowly in one
+ * direction. The layer is one tile larger than its box and moves by exactly
+ * one tile, so the loop is seamless; transform-only, so it stays on the GPU.
+ * Stops for visitors who prefer reduced motion.
+ */
+export function BrandFlow({ className, opacity = 0.14, tile = 560, duration = 60 }: { className?: string; opacity?: number; tile?: number; duration?: number }) {
+  const h = Math.round((tile * PATTERNS["grid-outline"].h) / PATTERNS["grid-outline"].w);
+  return (
+    <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)} style={{ opacity }}>
+      <div
+        className="brand-flow absolute"
+        style={{
+          top: -h,
+          left: -tile,
+          right: 0,
+          bottom: 0,
+          backgroundImage: "url(/brand/pattern/grid-outline.webp)",
+          backgroundSize: `${tile}px ${h}px`,
+          backgroundRepeat: "repeat",
+          ["--flow-x" as string]: `${tile}px`,
+          ["--flow-y" as string]: `${h}px`,
+          ["--flow-dur" as string]: `${duration}s`,
+        }}
+      />
+    </div>
+  );
+}
+
 /** Six-colour rule taken from the logo strokes. */
 export function BrandRule({ className }: { className?: string }) {
   return (
