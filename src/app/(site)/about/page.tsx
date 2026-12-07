@@ -8,6 +8,7 @@ import { RichText } from "@/components/public/RichText";
 import { PHOTOS, GALLERY } from "@/lib/photos";
 import { SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
+import { BrandShapes } from "@/components/brand/BrandShapes";
 import { BrandArt, BrandRule } from "@/components/brand/Pattern";
 import { Reveal } from "@/components/home/Reveal";
 import { Dazukhan } from "@/components/mascot/Dazukhan";
@@ -154,7 +155,7 @@ export default async function AboutPage() {
 
       {/* SLOGAN */}
       <section className="relative overflow-hidden bg-blue py-20 text-white lg:py-24">
-        <BrandArt name="grid-outline" className="absolute -top-20 -right-20 w-[50rem] max-w-none opacity-[0.12] invert" sizes="50rem" />
+        <BrandShapes count={28} seed={5} intensity={0.55} />
         <div className="container-x relative text-center">
           <p className="eyebrow text-white/80">Бидний уриа</p>
           <h2 className="mt-6">

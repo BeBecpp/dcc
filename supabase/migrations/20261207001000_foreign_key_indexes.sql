@@ -1,0 +1,36 @@
+-- Covering indexes for every foreign key flagged by the Supabase performance
+-- advisor (0001_unindexed_foreign_keys). Speeds up joins, admin filters and
+-- ON DELETE checks against auth.users / soums / media.
+create index if not exists events_created_by_idx on public.events (created_by);
+create index if not exists events_cover_media_id_idx on public.events (cover_media_id);
+create index if not exists profiles_soum_id_idx on public.profiles (soum_id);
+create index if not exists user_roles_granted_by_idx on public.user_roles (granted_by);
+create index if not exists user_soum_scopes_soum_id_idx on public.user_soum_scopes (soum_id);
+create index if not exists user_soum_scopes_granted_by_idx on public.user_soum_scopes (granted_by);
+create index if not exists publication_consents_created_by_idx on public.publication_consents (created_by);
+create index if not exists media_assets_consent_id_idx on public.media_assets (consent_id);
+create index if not exists media_assets_uploaded_by_idx on public.media_assets (uploaded_by);
+create index if not exists news_posts_cover_media_id_idx on public.news_posts (cover_media_id);
+create index if not exists news_posts_author_id_idx on public.news_posts (author_id);
+create index if not exists news_posts_approved_by_idx on public.news_posts (approved_by);
+create index if not exists news_revisions_edited_by_idx on public.news_revisions (edited_by);
+create index if not exists opportunities_created_by_idx on public.opportunities (created_by);
+create index if not exists projects_cover_media_id_idx on public.projects (cover_media_id);
+create index if not exists projects_created_by_idx on public.projects (created_by);
+create index if not exists membership_applications_reviewer_id_idx on public.membership_applications (reviewer_id);
+create index if not exists membership_review_notes_author_id_idx on public.membership_review_notes (author_id);
+create index if not exists memberships_application_id_idx on public.memberships (application_id);
+create index if not exists resources_created_by_idx on public.resources (created_by);
+create index if not exists feedback_soum_id_idx on public.feedback (soum_id);
+create index if not exists feedback_user_id_idx on public.feedback (user_id);
+create index if not exists feedback_handled_by_idx on public.feedback (handled_by);
+create index if not exists feedback_attachments_feedback_id_idx on public.feedback_attachments (feedback_id);
+create index if not exists concern_access_grants_user_id_idx on public.concern_access_grants (user_id);
+create index if not exists concern_access_grants_granted_by_idx on public.concern_access_grants (granted_by);
+create index if not exists concern_notes_concern_id_idx on public.concern_notes (concern_id);
+create index if not exists concern_notes_author_id_idx on public.concern_notes (author_id);
+create index if not exists announcements_created_by_idx on public.announcements (created_by);
+create index if not exists ai_public_knowledge_updated_by_idx on public.ai_public_knowledge (updated_by);
+create index if not exists site_settings_updated_by_idx on public.site_settings (updated_by);
+create index if not exists feature_flags_updated_by_idx on public.feature_flags (updated_by);
+create index if not exists audit_logs_actor_id_idx on public.audit_logs (actor_id);
