@@ -23,15 +23,20 @@ export function IntroLoader() {
     try {
       if (sessionStorage.getItem("dcc-intro") === "1") return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      sessionStorage.setItem("dcc-intro", "1");
     } catch {
       return;
     }
+    // The "seen" flag is written when the animation finishes, so a re-run of
+    // this effect (e.g. React strict mode) restarts it instead of leaving the
+    // overlay stuck on screen.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPhase("in");
     const raf = requestAnimationFrame(() => requestAnimationFrame(() => setPhase("assembled")));
     const t1 = setTimeout(() => setPhase("leaving"), 1050);
-    const t2 = setTimeout(() => setPhase("off"), 1450);
+    const t2 = setTimeout(() => {
+      setPhase("off");
+      try { sessionStorage.setItem("dcc-intro", "1"); } catch { /* storage unavailable */ }
+    }, 1450);
     return () => { cancelAnimationFrame(raf); clearTimeout(t1); clearTimeout(t2); };
   }, []);
 
@@ -41,7 +46,7 @@ export function IntroLoader() {
     <div
       aria-hidden
       className="intro-overlay"
-      style={{ opacity: phase === "leaving" ? 0 : 1, transition: "opacity .4s ease", pointerEvents: phase === "leaving" ? "none" : "auto" }}
+      style={{ opacity: phase === "leaving" ? 0 : 1, transition: "opacity .4s ease", pointerEvents: "none" }}
     >
       <div className="flex flex-col items-center gap-6">
         <div className="relative" style={{ width: 794 * 0.32, height: 257 * 0.32, transform: phase === "leaving" ? "scale(1.08)" : "scale(1)", transition: "transform .4s cubic-bezier(.22,1,.36,1)" }}>

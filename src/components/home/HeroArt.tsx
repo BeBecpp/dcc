@@ -42,7 +42,7 @@ export function HeroArt() {
           initial={reduce ? false : { opacity: 0, scale: 0.6, rotate: -20 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease }}
-          className="absolute top-[52%] right-[30%] grid size-24 place-items-center rounded-full bg-orange text-center font-display text-[0.7rem] leading-tight font-bold text-ink shadow-xl sm:size-28 sm:text-xs"
+          className="absolute top-[4%] left-[12%] grid size-24 place-items-center rounded-full bg-orange text-center font-display text-[0.7rem] leading-tight font-bold text-ink shadow-xl sm:size-28 sm:text-xs"
         >
           ТЭГШ<br />ОРОЛЦОО
         </motion.div>

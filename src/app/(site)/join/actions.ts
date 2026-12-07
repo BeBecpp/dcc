@@ -9,7 +9,7 @@ import { detectPii } from "@/lib/assistant/safety";
 import { INTEREST_OPTIONS } from "@/lib/format";
 
 export type JoinState = { error?: string; fieldErrors?: Record<string, string> };
-export const CONSENT_VERSION = "2026-12-v1";
+const CONSENT_VERSION = "2026-12-v1";
 
 const Schema = z.object({
   display_name: z.string().trim().min(2, "Нэрээ бичнэ үү.").max(60),
