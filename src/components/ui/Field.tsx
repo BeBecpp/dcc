@@ -32,14 +32,14 @@ export function Select({ className, children, ...props }: ComponentProps<"select
 }
 
 /** Hidden anti-bot fields for public forms (honeypot + start time). */
-export function BotFields() {
+export function BotFields({ startedAt }: { startedAt?: number }) {
   return (
     <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
       <label>
         Вэбсайт
         <input type="text" name="website" tabIndex={-1} autoComplete="off" />
       </label>
-      <StartedAt />
+      {startedAt ? <input type="hidden" name="_started" value={startedAt} /> : <StartedAt />}
     </div>
   );
 }

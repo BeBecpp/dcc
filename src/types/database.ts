@@ -98,7 +98,7 @@ export type Database = {
         Relationships: [{ foreignKeyName: "membership_review_notes_application_id_fkey"; columns: ["application_id"]; isOneToOne: false; referencedRelation: "membership_applications"; referencedColumns: ["id"] }]
       }
       memberships: {
-        Row: { active: boolean; application_id: string | null; created_at: string; ended_at: string | null; id: string; since: string; soum_id: string; user_id: string }
+        Row: { active: boolean; application_id: string | null; created_at: string; ended_at: string | null; id: string; since: string; soum_id: string | null; term: string | null; user_id: string }
         Insert: { active?: boolean; application_id?: string | null; created_at?: string; ended_at?: string | null; id?: string; since?: string; soum_id: string; user_id: string }
         Update: { active?: boolean; application_id?: string | null; created_at?: string; ended_at?: string | null; id?: string; since?: string; soum_id?: string; user_id?: string }
         Relationships: [
@@ -206,6 +206,9 @@ export type Database = {
     }
     Views: { [_ in never]: never }
     Functions: {
+      admin_create_account: { Args: { p_age_band: Database["public"]["Enums"]["age_band"]; p_display_name: string; p_email: string; p_soum_slug: string; p_temp_password: string }; Returns: string }
+      admin_reset_password: { Args: { p_temp_password: string; p_user: string }; Returns: undefined }
+      register_member: { Args: { p_age_band: Database["public"]["Enums"]["age_band"]; p_display_name: string; p_email: string; p_password: string; p_secret: string; p_soum_slug: string }; Returns: string }
       admin_list_users: { Args: { p_search?: string | null; p_limit?: number; p_offset?: number }; Returns: { id: string; email: string; display_name: string | null; roles: Database["public"]["Enums"]["app_role"][]; soum_slugs: string[]; created_at: string; last_sign_in_at: string | null }[] }
       admin_set_role: { Args: { p_user: string; p_role: Database["public"]["Enums"]["app_role"]; p_grant: boolean }; Returns: undefined }
       admin_set_soum_scope: { Args: { p_user: string; p_soum: string; p_grant: boolean }; Returns: undefined }
