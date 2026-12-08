@@ -1,6 +1,8 @@
 export const SITE = {
   name: "Дархан-Уул аймгийн Хүүхдийн Зөвлөл",
   shortName: "ДУА Хүүхдийн Зөвлөл",
+  /** Label under the home-screen icon (iOS shows about 12 characters). */
+  appName: "Дархан-Уул ХЗ",
   slogan: "Тэгш оролцоо — Хязгааргүй боломж",
   headline: "Чиний дуу хоолой. Бидний ирээдүй.",
   description:

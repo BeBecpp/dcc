@@ -27,7 +27,7 @@
   --color-purple: #a53e99;
 
   --font-sans: var(--font-golos), "Noto Sans", system-ui, sans-serif;
-  --font-display: var(--font-unbounded), var(--font-golos), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-golos), system-ui, sans-serif;
 
   --radius-card: 1.25rem;
   --radius-pill: 999px;

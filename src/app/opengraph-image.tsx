@@ -7,11 +7,11 @@ export const alt = `${SITE.name} — ${SITE.slogan}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Static WOFF files (Satori cannot read WOFF2). Unbounded Bold and Golos Text Medium from
+// Static WOFF files (Satori cannot read WOFF2). Montserrat ExtraBold and Golos Text Medium from
 // Google Fonts, SIL Open Font License 1.1; both cover Mongolian Cyrillic (Ө ө Ү ү).
 const root = process.cwd();
 const fontsPromise = Promise.all([
-  readFile(join(root, "assets/fonts/Unbounded-Bold.woff")),
+  readFile(join(root, "assets/fonts/Montserrat-ExtraBold.woff")),
   readFile(join(root, "assets/fonts/GolosText-Medium.woff")),
 ]);
 const imagesPromise = Promise.all([
@@ -36,7 +36,7 @@ export default async function Image() {
             {/* eslint-disable-next-line jsx-a11y/alt-text */}
             <img src={logoSrc} width={330} height={79} />
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontFamily: "Unbounded", fontSize: 60, lineHeight: 1.08, color: "#ffffff", letterSpacing: -1.5 }}>Дархан-Уул аймгийн Хүүхдийн Зөвлөл</div>
+              <div style={{ fontFamily: "Montserrat", fontSize: 60, lineHeight: 1.08, color: "#ffffff", letterSpacing: -1.5 }}>Дархан-Уул аймгийн Хүүхдийн Зөвлөл</div>
               <div style={{ display: "flex", marginTop: 28, fontSize: 34, color: "#f5841c" }}>{SITE.slogan}</div>
             </div>
             <div style={{ display: "flex", fontSize: 24, color: "rgba(255,255,255,0.7)" }}>{SITE.domain}</div>
@@ -54,7 +54,7 @@ export default async function Image() {
     {
       ...size,
       fonts: [
-        { name: "Unbounded", data: display, weight: 700, style: "normal" },
+        { name: "Montserrat", data: display, weight: 800, style: "normal" },
         { name: "Golos", data: body, weight: 500, style: "normal" },
       ],
     },

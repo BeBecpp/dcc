@@ -7,7 +7,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const settings = await getSettings().catch(() => ({}));
   return {
     name: contentValue(settings, "org.name"),
-    short_name: SITE.shortName,
+    short_name: SITE.appName,
     description: contentValue(settings, "org.description"),
     lang: "mn",
     dir: "ltr",

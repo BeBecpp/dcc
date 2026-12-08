@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Golos_Text, Unbounded } from "next/font/google";
+import { Golos_Text, Montserrat } from "next/font/google";
 import { SITE } from "@/lib/site";
 import { contentValue } from "@/lib/content";
 import { getSettings } from "@/lib/data/public";
@@ -15,10 +15,12 @@ const golos = Golos_Text({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   display: "swap",
 });
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+// Headings: Montserrat draws the Mongolian letters Ө ө Ү ү natively (Unbounded has
+// no glyphs for them, so the browser substituted a serif fallback).
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -33,6 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${name} — ${slogan}`, template: `%s · ${SITE.shortName}` },
     description,
     applicationName: SITE.shortName,
+    appleWebApp: { capable: true, title: SITE.appName, statusBarStyle: "default" },
     alternates: { canonical: "/" },
     openGraph: { type: "website", locale: "mn_MN", siteName: name, title: name, description },
     twitter: { card: "summary_large_image", title: name, description },
@@ -51,7 +54,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="mn" className={`${golos.variable} ${unbounded.variable} antialiased`}>
+    <html lang="mn" className={`${golos.variable} ${montserrat.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <Suspense fallback={null}>
           <NavProgress />

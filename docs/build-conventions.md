@@ -53,7 +53,7 @@ Tailwind v4, Supabase (`@supabase/ssr`), Zod 4, lucide-react, motion. Package ma
 ## Design language
 Warm paper background (`bg-paper`, `bg-paper-2`), ink text (`text-ink`, `text-ink-2`, `text-ink-3`), brand colours
 `blue`, `blue-deep`, `blue-night`, `sky`, `orange`, `green`, `purple`, `red`; AA-safe text variants `text-orange-ink`,
-`text-green-ink`, `text-red-ink`. Display font class `font-display` (Unbounded; h1–h3 use it automatically).
+`text-green-ink`, `text-red-ink`. Display font class `font-display` (Montserrat; h1–h3 use it automatically).
 Cards: `rounded-[var(--radius-card)] bg-white ring-1 ring-line`, hover lift. Container: `container-x`. Eyebrow: `eyebrow`.
 Rich text: `prose-council`. Respect reduced motion. Accessible: labels, focus states, aria-live for async results.
 
